@@ -68,13 +68,8 @@ form.addEventListener('submit',e=>{
  if(!ok){first.focus();st.className='bad';st.textContent='Please fix the highlighted fields.';return}
  const v=Object.fromEntries(new FormData(form));
  const text=`Hi Petit Cherished Moments, my name is ${v.name}.\n\nI'd like to book an event.\nPhone: ${v.phone}\nEmail: ${v.email}\nEvent: ${v.type}\nDate: ${v.date||'TBC'}\nLocation: ${v.loc||'TBC'}\nGuests: ${v.guests||'TBC'}\n\n${v.msg}`;
- const wa='https://wa.me/254731421670?text='+encodeURIComponent(text);
- const mail='mailto:petitandayi@yahoo.com?subject='+encodeURIComponent('Event inquiry: '+v.type)+'&body='+encodeURIComponent(text);
+ const wa='https://api.whatsapp.com/send?phone=254731421670&text='+encodeURIComponent(text);
  send.disabled=true;send.textContent='Opening WhatsApp\u2026';
- const w=window.open(wa,'_blank');
- if(w)w.opener=null;
- setTimeout(()=>{send.disabled=false;send.textContent='Send via WhatsApp';st.className=w?'ok':'bad';
-  st.innerHTML='';const a=document.createElement('a');a.href=wa;a.target='_blank';a.rel='noopener';a.textContent='WhatsApp';const b=document.createElement('a');b.href=mail;b.textContent='email';
-  if(w)st.append('WhatsApp opened with your details. Press send there to complete your inquiry. Nothing is sent until you do. Prefer using this link? ',a,' or ',b,'.');
-  else st.append('Your browser blocked the WhatsApp window. Open ',a,' or send by ',b,'.')},700);
+ st.className='ok';st.textContent='Opening WhatsApp with your event details\u2026';
+ window.location.assign(wa);
 });
