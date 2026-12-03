@@ -44,7 +44,7 @@ addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key
 let tx=0;lb.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(cur+(d<0?1:-1))});
 
 /* testimonials: PLACEHOLDER copy, replace with real client quotes */
-const T=[['Minah turned our living room into a dream proposal set-up. Every detail was exactly how I imagined it.','Client name','Proposal'],['The tablescape was the talk of the evening. Our guests kept asking who styled it.','Client name','40th birthday dinner'],['Calm, organised and so creative. The baby shower looked beautiful and we did not have to lift a finger.','Client name','Baby shower'],['Professional from the first call to the final clear-up. Our team dinner felt properly special.','Client name','Corporate dinner']];
+const T=[['The team turned our living room into a dream proposal set-up. Every detail was exactly how I imagined it.','Client name','Proposal'],['The tablescape was the talk of the evening. Our guests kept asking who styled it.','Client name','40th birthday dinner'],['Calm, organised and so creative. The baby shower looked beautiful and we did not have to lift a finger.','Client name','Baby shower'],['Professional from the first call to the final clear-up. Our team dinner felt properly special.','Client name','Corporate dinner']];
 const tq=$('#tq'),tc=$('#tc'),td=$('#td');let ti=0,timer;
 T.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Testimonial '+(i+1));b.onclick=()=>{go(i);auto()};td.append(b)});
 function go(i){ti=i;const set=()=>{tq.textContent='\u201C'+T[i][0]+'\u201D';tc.innerHTML='';tc.append(T[i][1]);const s=document.createElement('small');s.textContent=T[i][2];tc.append(s);$$('button',td).forEach((b,j)=>b.setAttribute('aria-current',j===i))};
@@ -67,9 +67,9 @@ form.addEventListener('submit',e=>{
   const bad=r!==true;err.textContent=bad?r:'';el.setAttribute('aria-invalid',bad);if(bad){ok=false;first=first||el}});
  if(!ok){first.focus();st.className='bad';st.textContent='Please fix the highlighted fields.';return}
  const v=Object.fromEntries(new FormData(form));
- const text=`Hi Minah, my name is ${v.name}.\n\nI'd like to book an event.\nPhone: ${v.phone}\nEmail: ${v.email}\nEvent: ${v.type}\nDate: ${v.date||'TBC'}\nLocation: ${v.loc||'TBC'}\nGuests: ${v.guests||'TBC'}\n\n${v.msg}`;
- const wa='https://wa.me/254737772596?text='+encodeURIComponent(text);
- const mail='mailto:eventsbyminahmykeys@gmail.com?subject='+encodeURIComponent('Event inquiry: '+v.type)+'&body='+encodeURIComponent(text);
+ const text=`Hi Petit Cherished Moments, my name is ${v.name}.\n\nI'd like to book an event.\nPhone: ${v.phone}\nEmail: ${v.email}\nEvent: ${v.type}\nDate: ${v.date||'TBC'}\nLocation: ${v.loc||'TBC'}\nGuests: ${v.guests||'TBC'}\n\n${v.msg}`;
+ const wa='https://wa.me/254731421670?text='+encodeURIComponent(text);
+ const mail='mailto:petitandayi@yahoo.com?subject='+encodeURIComponent('Event inquiry: '+v.type)+'&body='+encodeURIComponent(text);
  send.disabled=true;send.textContent='Opening WhatsApp\u2026';
  const w=window.open(wa,'_blank');
  if(w)w.opener=null;
