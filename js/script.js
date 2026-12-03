@@ -1,7 +1,7 @@
 const IMG={
  "proposal": "images/proposal.jpg",
  "bottles": "images/bottles.jpg",
- "hero": "images/hero.jpg",
+ "hero": "images/background.jpg",
  "table": "images/table.jpg",
  "shower1": "images/shower1.jpg",
  "shower2": "images/shower2.jpg",
